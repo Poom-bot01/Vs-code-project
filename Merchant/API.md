@@ -8,8 +8,8 @@
 python3 server.py
 ```
 
-เว็บลูกค้า: `http://localhost:8000/order_food.html`  
-หน้า Admin: `http://localhost:8000/admin.html`  
+เว็บลูกค้า: `http://localhost:8000/`  
+หน้า Admin: `http://localhost:8000/admin`  
 API base: `http://localhost:8000/api/v1`
 
 ## Endpoints
@@ -45,7 +45,9 @@ API base: `http://localhost:8000/api/v1`
 - `lamoon/orders.py` มีกฎสร้าง/เปลี่ยน/ลบออเดอร์ ไม่ผูกกับหน้าเว็บ
 - `lamoon/repository.py` จัดเก็บข้อมูลออเดอร์ ปัจจุบันใช้ JSON; เปลี่ยนเป็นฐานข้อมูลภายหลังได้โดยคง API เดิม
 - `lamoon/reset_scheduler.py` ตั้งเวลาล้างออเดอร์ทุก 30 วันและเก็บกำหนดรอบไว้ใน `data_reset_schedule.json`
-- `order_food.html` และ `admin.html` เป็นเว็บ client ของ API v1
+- `index.html` (หน้าร้าน) และ `admin.html` เป็นเว็บ client ของ API v1 ใช้หน้าตาชุดเดียวกันจาก `assets/theme.css` และ `assets/theme.js`
+- `assets/dishes/` เก็บรูปอาหาร ชื่อไฟล์ตรงกับช่อง `art` ใน `lamoon/catalog.py`
+- `order_food.html` เป็นลิงก์เดิมของหน้าร้าน พาไปที่ `index.html`
 
 ตัวจัดเวลาจะเริ่มนับ 30 วันเมื่อเปิดใช้งานครั้งแรก และจะรีเซ็ตเฉพาะออเดอร์ใน `orders.json` โดยไม่ลบเมนูหรือข้อมูลกำหนดรอบ หากเซิร์ฟเวอร์ปิดตอนถึงกำหนด จะทำการรีเซ็ตเมื่อเปิดเซิร์ฟเวอร์ครั้งถัดไป
 

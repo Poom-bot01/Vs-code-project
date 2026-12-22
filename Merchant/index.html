@@ -1,25 +1,1038 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b3261c">
 <title>ครัวละมุน | สั่งอาหาร</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-:root{--ink:#242923;--muted:#777d72;--paper:#f8f7f4;--white:#fff;--green:#315b43;--green2:#e7eee8;--orange:#d9834b;--line:#e9e7e0;--red:#b64b3c;--shadow:0 14px 40px #2429230c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px 'IBM Plex Sans Thai',sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{height:76px;background:#ffffffdf;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.nav{width:min(1160px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center;font-weight:700;font-size:18px}.brand-icon{width:40px;height:40px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:-3px}.nav-right{display:flex;gap:12px;align-items:center}.open-pill{font-size:12px;color:var(--green);background:var(--green2);padding:7px 12px;border-radius:30px}.open-pill:before{content:'';display:inline-block;background:#5c9a68;width:7px;height:7px;border-radius:50%;margin-right:7px}.nav-btn{background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--ink);font-weight:600}.nav-btn.active{background:var(--green);color:white;border-color:var(--green)}main{width:min(1160px,calc(100% - 40px));margin:0 auto}.hero{margin:32px 0 28px;border-radius:24px;min-height:255px;overflow:hidden;position:relative;background:#314b39;color:white;padding:38px 44px;display:flex;align-items:center}.hero:after{content:'🍲';position:absolute;right:11%;font-size:135px;filter:drop-shadow(0 14px 18px #13221644);transform:rotate(-12deg)}.hero-copy{position:relative;z-index:1;max-width:530px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#d1dfd1;font-weight:600}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.24;margin:10px 0}.hero p{color:#d7dfd5;margin:0;font-size:15px}.hero-tag{display:inline-flex;margin-top:20px;border:1px solid #ffffff44;border-radius:25px;padding:8px 13px;font-size:12px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:32px 0 17px}.section-head h2{font-size:22px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.search{border:1px solid var(--line);background:white;border-radius:11px;padding:10px 13px;width:225px;outline:none}.search:focus{border-color:var(--green)}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.chip{background:white;border:1px solid var(--line);border-radius:30px;padding:8px 15px;color:#5b6058;font-size:13px}.chip.selected{background:var(--green);color:white;border-color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding-bottom:45px}.food-card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;box-shadow:0 2px 9px #17241805}.food-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.food-art{height:145px;display:grid;place-items:center;font-size:70px;position:relative;background:linear-gradient(135deg,#f3eadc,#f6e5d4)}.food-art.green{background:linear-gradient(135deg,#e2e9d9,#d8e2cf)}.food-art.pink{background:linear-gradient(135deg,#f3e2dc,#f0d7cb)}.food-art.gold{background:linear-gradient(135deg,#f4e7c6,#f1dca7)}.badge{position:absolute;top:12px;left:12px;border-radius:20px;background:white;padding:5px 9px;font-size:10px;color:var(--green);font-weight:600}.food-info{padding:15px}.food-info h3{margin:0;font-size:16px}.food-info p{min-height:38px;font-size:12px;line-height:1.6;color:var(--muted);margin:5px 0 12px}.food-bottom{display:flex;align-items:center;justify-content:space-between}.price{font-weight:700;color:var(--green);font-size:17px}.price small{font-weight:400;font-size:11px;color:var(--muted)}.add{border:0;background:var(--green);color:white;border-radius:10px;width:36px;height:36px;font-size:21px;line-height:1}.cart{position:sticky;top:96px;background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-top:0}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.cart-head h2{font-size:18px;margin:0}.cart-count{background:var(--green2);color:var(--green);font-size:11px;padding:5px 9px;border-radius:15px}.cart-empty{text-align:center;padding:34px 12px;color:var(--muted)}.cart-empty span{display:block;font-size:40px;margin-bottom:8px}.cart-empty strong{display:block;color:var(--ink);font-size:14px}.cart-empty small{font-size:12px}.cart-list{max-height:290px;overflow:auto}.cart-row{padding:13px 0;border-bottom:1px solid #f0efeb}.row-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.row-controls{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.qty{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.qty button{border:1px solid var(--line);background:white;border-radius:7px;width:25px;height:25px;color:var(--ink)}.row-total{font-size:12px;color:var(--green);font-weight:600}.summary{padding-top:14px}.sum-line{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 0}.sum-line.total{border-top:1px dashed var(--line);padding-top:12px;margin-top:13px;color:var(--ink);font-size:16px;font-weight:700}.customer{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.customer label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}.customer input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;outline:0}.customer input:focus{border-color:var(--green)}.submit{width:100%;margin-top:13px;border:0;border-radius:11px;padding:12px;background:var(--green);color:white;font-weight:600}.submit:disabled{background:#c7cec7;cursor:not-allowed}.admin-view{padding:35px 0 70px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.admin-top h1{font-size:28px;margin:0}.admin-top p{color:var(--muted);margin:3px 0 0;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:6px;color:var(--green)}.orders{display:grid;gap:13px}.order-card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px 21px}.order-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding-bottom:12px;border-bottom:1px solid #f0efeb}.order-name{font-size:15px;font-weight:700}.order-meta{font-size:11px;color:var(--muted);margin-top:3px}.status{border-radius:20px;padding:6px 11px;font-size:11px;font-weight:600}.status.new{background:#fff1de;color:#ac6e1a}.status.done{background:var(--green2);color:var(--green)}.order-items{padding:12px 0;color:#555b52;font-size:13px;line-height:1.9}.order-foot{border-top:1px solid #f0efeb;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.order-total{font-weight:700;color:var(--green)}.order-actions{display:flex;gap:8px}.small-btn{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 11px;font-size:11px;color:var(--ink)}.small-btn.complete{background:var(--green);border-color:var(--green);color:white}.admin-empty{text-align:center;background:white;border:1px solid var(--line);border-radius:16px;padding:55px 20px;color:var(--muted)}.admin-empty span{font-size:38px}.admin-empty strong{display:block;color:var(--ink);margin:8px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#263c2d;color:white;border-radius:11px;padding:12px 18px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.footer{text-align:center;padding:25px;color:#92968e;font-size:11px;border-top:1px solid var(--line)}.tracking{background:white;border:1px solid var(--line);border-radius:17px;padding:17px 20px;margin:0 0 26px;box-shadow:0 2px 9px #17241805}.tracking-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.tracking-head h2{font-size:16px;margin:0}.tracking-head p{font-size:11px;color:var(--muted);margin:2px 0 0}.tracking-icon{color:var(--green);font-size:20px}.track-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f0efeb}.track-info strong{display:block;font-size:13px}.track-info small{font-size:11px;color:var(--muted)}.track-status{font-size:11px;font-weight:600;border-radius:20px;padding:6px 10px;white-space:nowrap;background:#fff1de;color:#ac6e1a}.track-status.ready{background:var(--green2);color:var(--green)}.track-total{font-size:11px;color:var(--muted);margin-top:3px}@media(max-width:500px){.tracking{padding:14px}.track-row{align-items:flex-start}.track-status{font-size:10px;padding:5px 8px}}
-@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 300px}.hero:after{right:5%;opacity:.65}}@media(max-width:700px){.nav{width:calc(100% - 28px)}main{width:calc(100% - 28px)}.topbar{height:66px}.brand{font-size:15px}.brand-icon{width:36px;height:36px}.nav-btn{padding:8px 10px;font-size:12px}.open-pill{display:none}.hero{margin-top:18px;padding:29px 23px;min-height:225px}.hero:after{font-size:100px;right:0;opacity:.45}.hero-copy{max-width:80%}.section-head{align-items:start;gap:12px;flex-direction:column}.search{width:100%}.layout{display:flex;flex-direction:column}.menu-grid{width:100%;gap:10px}.food-art{height:115px;font-size:56px}.food-info{padding:12px}.food-info h3{font-size:14px}.food-info p{font-size:11px;min-height:52px}.cart{position:static;width:100%;margin-bottom:25px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:13px 16px}.stat strong{font-size:22px}.admin-view{padding-top:25px}.admin-top h1{font-size:23px}}@media(max-width:380px){.menu-grid{grid-template-columns:1fr}.food-art{height:150px}.food-info p{min-height:auto}}
-</style></head>
-<body><header class="topbar"><nav class="nav"><div class="brand"><div class="brand-icon">คร</div><div>ครัวละมุน<small>อาหารทำสดด้วยใจ</small></div></div><div class="nav-right"><span class="open-pill">เปิดรับออเดอร์</span></div></nav></header>
-<main><section id="shopView"><div class="hero"><div class="hero-copy"><div class="eyebrow">GOOD FOOD, GOOD MOOD</div><h1>มื้อนี้ให้เราดูแลนะ</h1><p>อาหารจานโปรด ปรุงสดใหม่ทุกออเดอร์<br>เลือกเมนูที่ชอบ แล้วรอรับความอร่อยได้เลย</p><div class="hero-tag">✦&nbsp; วัตถุดิบสดใหม่ทุกวัน</div></div></div><section id="trackingSection" class="tracking hidden"><div class="tracking-head"><div><h2>ติดตามออเดอร์ของฉัน</h2><p>สถานะอัปเดตให้อัตโนมัติ</p></div><span class="tracking-icon">↻</span></div><div id="trackingOrders"></div></section><div class="section-head"><div><h2>เมนูของเรา</h2><p>เลือกเมนูโปรดเพื่อเพิ่มลงในรายการสั่งอาหาร</p></div><input class="search" id="search" placeholder="⌕  ค้นหาเมนูอาหาร..." oninput="renderMenu()"></div><div class="filters" id="filters"></div><div class="layout"><div id="menuGrid" class="menu-grid"></div><aside class="cart"><div class="cart-head"><h2>รายการของคุณ</h2><span class="cart-count" id="cartCount">0 รายการ</span></div><div id="cartContent"></div></aside></div></section></main><footer class="footer">ครัวละมุน · ปรุงด้วยใจ เสิร์ฟด้วยความสุข</footer><div class="toast" id="toast"></div>
+body.lock{overflow:hidden}
+html:has(body.lock){background:#6d5f60}   /* the empty scrollbar strip matches the dimmed page */
+.round{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--on);background:none;display:grid;place-items:center;transition:background .2s,transform .2s var(--ease)}
+.round:hover{background:var(--on);color:var(--c)}
+.round:active{transform:scale(.92)}
+.add{width:48px;height:48px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-on);display:grid;place-items:center;transition:background .2s,transform .2s var(--ease)}
+.add .ic{width:22px;height:22px;stroke-width:2.2;transition:transform .35s var(--ease)}
+.add:hover{background:var(--btn-hover)}
+.add:hover .ic{transform:rotate(90deg)}
+.add:active{transform:scale(.88)}
+.stepper{display:inline-flex;align-items:center;border-radius:99px;background:var(--porcelain);color:var(--ink);padding:4px}
+.stepper button{border:0;width:38px;height:38px;border-radius:50%;background:none;font-size:20px;line-height:1;transition:.15s}
+.stepper button:hover{background:#2b121714}
+.stepper button:active{transform:scale(.85)}
+.stepper button:focus-visible{outline-color:var(--chad)}
+.stepper span{min-width:28px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* hero: the revolving table. The ground takes the colour of the dish in front. */
+.hero{--D:max(470px,min(58vw,calc(100svh - var(--top) - 64px),800px));z-index:2;scroll-margin-top:var(--top);overflow:hidden;overflow:clip visible;min-height:calc(var(--D) + 72px);display:flex;align-items:center}
+.hero::before{-webkit-mask:linear-gradient(90deg,#0008 20%,#000 60%);mask:linear-gradient(90deg,#0008 20%,#000 60%)}
+#garland{position:absolute;left:0;top:0;width:100%;height:230px;pointer-events:none}
+.hero-copy{position:relative;z-index:2;width:min(590px,45vw);padding:92px 0 30px;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero h1{font:700 34px/1.5 var(--display);color:var(--mark)}
+.hero-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;color:var(--soft)}
+.taking{background:var(--porcelain);color:var(--khiao);font-weight:600;font-size:15px;border-radius:99px;padding:3px 14px 3px 11px}
+.taking::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#14a06d;margin-right:8px}
+.feature{margin-top:46px}                 /* room for the tall ไ ใ โ of the display face */
+.feature h2{font:700 clamp(44px,5.4vw,80px)/1.42 var(--display);text-wrap:balance}
+.feature p{color:var(--soft);font-size:18px;max-width:25em;text-wrap:balance}
+.feature h2,.food h3,.dlg-body h3{padding-bottom:.16em}   /* and for the long ุ ู below */
+.hero-buy{display:flex;align-items:center;gap:26px;margin-top:18px;min-height:54px}
+.hero-price{font:700 46px/1 var(--display);color:var(--mark)}
+.hero-buy .cta{font-size:17px;padding:14px 32px}
+.hero-buy .stepper button{width:44px;height:44px}
+.hero-nav{display:flex;align-items:center;gap:10px;margin-top:26px;color:var(--soft)}
+.hero-nav .round{color:var(--on)}
+.hero-nav .round:hover{color:var(--c)}
+.hero-nav span{margin-left:8px}
+
+.table{position:absolute;z-index:1;width:var(--D);height:var(--D);left:max(calc(50% - 10px),calc(100% - var(--D) - 26px));top:26px;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;
+  background:radial-gradient(circle,#3a1c1e,#22100f 46%,#140909 78%);
+  box-shadow:0 0 0 calc(var(--D)*.007) #d9a23a,0 0 0 calc(var(--D)*.011) #7a4a0c,0 0 0 calc(var(--D)*.014) #f0cd74,0 calc(var(--D)*.05) calc(var(--D)*.1) calc(var(--D)*-.01) #0008}
+.table.dragging{cursor:grabbing}
+.tabletop,.glint{position:absolute;inset:0;border-radius:50%;will-change:transform}
+.tabletop{background:url(assets/table.svg) center/100%}
+.glint{overflow:hidden;-webkit-mask:url(assets/table-glass.svg) center/100%;mask:url(assets/table-glass.svg) center/100%}
+.glint i{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#fff0 0 7deg,#ffffffe6 8.5deg,#fff0 10deg 21deg,#ffffff80 23deg,#fff0 25deg 36deg)}
+.medal{position:absolute;inset:40%;display:grid;place-items:center;pointer-events:none}
+.medal span{font:700 calc(var(--D)*.043)/1.5 var(--display);white-space:nowrap;color:#ffe3a0}
+.gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--lx,28%) var(--ly,16%),#ffffff33,#ffffff10 24%,transparent 48%)}
+.seat{position:absolute;left:50%;top:50%;width:calc(var(--D)*.35);height:calc(var(--D)*.35);margin:calc(var(--D)*-.175);padding:0;border:0;border-radius:50%;background:none;cursor:inherit;will-change:transform;filter:drop-shadow(0 0 calc(var(--D)*.016) #000c)}
+.seat .dish{width:100%;height:100%;pointer-events:none}
+.seat.front{z-index:2;cursor:pointer}
+.steam{position:absolute;left:14%;top:50%;width:0;height:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}
+.steam.on{opacity:1}
+.steam i{position:absolute;left:-14px;top:-30px;width:30px;height:70px;border-radius:50%;background:#fff;filter:blur(13px);opacity:0;animation:steam 4.2s infinite ease-in-out}
+.steam i:nth-child(2){margin-left:-34px;animation-delay:1.3s}
+.steam i:nth-child(3){margin-left:32px;animation-delay:2.5s}
+@keyframes steam{0%{opacity:0;transform:translateY(24px) scaleX(.7)}35%{opacity:.55}100%{opacity:0;transform:translateY(-92px) translateX(16px) scaleX(1.5)}}
+
+/* the lotus opens behind a dish on hover, and stays open while the dish is in the cart */
+.food:hover .plate::before,.in-cart .plate::before{opacity:1;transform:none}
+.food .plate .dish{transition:rotate .9s var(--ease)}
+.food:hover .plate .dish{rotate:50deg}
+@supports (animation-timeline:view()){.food .plate .dish{animation:turn linear both;animation-timeline:view()}}
+@keyframes turn{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+
+/* tracking */
+.under-hero{padding-top:74px}
+.under-hero:has(.tracking:not(.hidden)){padding-top:108px}
+.tracking{padding-bottom:34px;scroll-margin-top:calc(var(--top) + 18px)}
+.tracking h2{font:700 38px/1.4 var(--display);color:var(--chad);margin-bottom:14px;display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.tracking h2 small{font:400 16px var(--body);color:var(--muted)}
+.track-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.track{--edge:13px;--c:var(--khram);background:var(--glaze);transition:--c .6s}
+.track.ready{--c:var(--khiao)}
+.track-in{padding:14px 20px 16px}
+.track.flash{animation:flash 2.2s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--rong)}}
+.track-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.track-top strong{font:700 26px/1.4 var(--display)}
+.track-top small{font:400 15px var(--body);color:var(--muted);margin-left:9px}
+.badge-status{font-weight:600;color:var(--c);white-space:nowrap}
+.steps{display:flex;margin:14px 0 12px}
+.step{flex:1;text-align:center;font-size:15px;color:var(--muted);position:relative}
+.step i{display:block;width:16px;height:16px;rotate:45deg;background:var(--porcelain);border:2px solid #aab9b3;margin:0 auto 9px;position:relative;z-index:1}
+.step::before{content:'';position:absolute;top:7px;left:-50%;width:100%;height:2px;background:#c3d1cb}
+.step:first-child::before{display:none}
+.step.on{color:var(--ink);font-weight:500}
+.step.on i{background:var(--c);border-color:var(--c)}
+.step.on::before{background:var(--c)}
+.step.now i{background:var(--rong);border-color:#c97f06;animation:cook 1.8s infinite}
+@keyframes cook{0%{box-shadow:0 0 0 0 #f6b421cc}80%,100%{box-shadow:0 0 0 11px #f6b42100}}
+.track-items{color:var(--muted)}
+.track-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+
+/* menu: every category is a cloth of its own colour, its hem hanging over the next one */
+.layout{display:grid;scroll-margin-top:calc(var(--top) + 64px)}
+#menu,.cart-slot{grid-area:1/1;min-width:0}
+#menu{position:relative;z-index:1;display:flex;flex-direction:column}
+.cat{scroll-margin-top:calc(var(--top) + 64px);padding:28px 0 40px}
+.cat+.cat{padding-top:116px;scroll-margin-top:calc(var(--top) - 20px)}
+.cat:last-child{flex:1}
+.cat-in{padding-right:404px}
+.cat h2{font:700 50px/1.4 var(--display);color:var(--mark);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+.cat h2 small{font:400 17px var(--body);color:var(--soft)}
+.food{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 40px;align-items:center;padding:22px 0 22px 24px;cursor:pointer;border-radius:99px 24px 24px 99px}
+.food h3{font:700 31px/1.4 var(--display);display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px}
+.food-body p{color:var(--soft);max-width:26em;text-wrap:pretty}
+.tag{font:600 14px/1.6 var(--body);color:var(--c);background:var(--mark);border-radius:99px;padding:1px 13px;white-space:nowrap}
+.t-rong .tag{color:#fff}
+.food-side{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.ctl{display:flex;justify-content:flex-end;min-width:112px}
+.price{font:700 34px/1 var(--display);color:var(--mark)}
+.none{text-align:center;padding:90px 20px 110px;padding-right:404px}
+.none strong{display:block;font:700 34px/1.5 var(--display);color:var(--chad)}
+.none button{margin-top:12px}
+.loading{padding:60px 0}
+.skel{height:138px;margin:0 404px 40px 24px;border-radius:69px;background:linear-gradient(90deg,var(--glaze),#cfe6dc 50%,var(--glaze));background-size:200% 100%;animation:shimmer 1.4s infinite linear}
+
+/* cart: white porcelain between two Benjarong edges */
+.cart-slot{z-index:9;pointer-events:none}
+.cart-slot>.container{height:100%;padding:26px 0 40px}
+.cart{--edge:18px;pointer-events:auto;position:sticky;top:calc(var(--top) + 78px);margin-left:auto;width:352px;background:var(--porcelain);display:flex;flex-direction:column;max-height:calc(100vh - var(--top) - 96px);box-shadow:0 24px 50px -20px #000000a6}
+.cart .edge{flex:none}
+.cart.flash{animation:hello .8s var(--ease)}
+@keyframes hello{35%{transform:translateY(-10px);box-shadow:0 0 0 5px var(--rong),0 34px 54px -20px #000000a6}}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 4px}
+.cart-head h2{font:700 28px/1.5 var(--display);color:var(--chad)}
+.cart-head h2 span{display:inline-block;margin-left:5px}
+.close{display:none;border:0;background:var(--glaze);border-radius:50%;width:38px;height:38px;margin-left:8px}
+.cart-body{overflow:auto;padding:0 24px;flex:1;scrollbar-width:thin;scrollbar-color:#d8c9c4 transparent}
+.cart-empty{text-align:center;padding:8px 0 30px;color:var(--muted)}
+.cart-empty strong{display:block;color:var(--ink);font:700 26px/1.7 var(--display)}
+.cart-empty img{width:136px;margin:6px auto 12px;opacity:.9}
+.cart-row{display:flex;gap:12px;align-items:center;padding:9px 0}
+.cart-row.enter{animation:served .5s var(--ease)}
+@keyframes served{from{opacity:0;transform:translateY(-14px)}}
+.cart-row .dish{width:56px;height:56px;flex:none}
+.cart-row.enter .dish{animation:spinin .7s var(--ease)}
+@keyframes spinin{from{transform:rotate(-140deg) scale(.6)}}
+.cart-row .info{flex:1;min-width:0;line-height:1.45}
+.cart-row .info b{display:block;font-weight:500}
+.cart-row .info small{color:var(--muted);font-size:15px}
+.cart .stepper{background:var(--glaze);padding:2px}
+.cart .stepper button{width:32px;height:32px}
+.cart .stepper span{min-width:22px}
+.cart-foot{padding:10px 24px 20px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted)}
+.sum.total{color:var(--ink);font-weight:600;margin-bottom:8px}
+.sum.total span:last-child{font:700 40px/1.35 var(--display);color:var(--chad)}
+.field label{display:block;font-size:15px;color:var(--muted)}
+.field input{width:100%;border:0;border-bottom:2px solid #a98f8a;border-radius:0;background:none;padding:5px 0 8px;font-size:17px;outline:0;transition:border-color .2s}
+.field input::placeholder{color:#7c6469;opacity:1}
+.field input:focus{border-color:var(--chad)}
+.field input.bad{border-color:var(--chad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cart .cta{margin-top:16px;font-size:17px}
+.clear{border:0;background:none;color:var(--muted);font-size:15px;padding:5px 10px;border-radius:99px;transition:.2s}
+.clear:hover{color:var(--chad)}
+.clear.armed{color:#fff;background:var(--chad)}
+
+/* mobile cart bar + backdrop */
+.cartbar{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:15;border:0;border-radius:99px;background:var(--porcelain);color:var(--ink);font-weight:500;padding:7px 24px 7px 9px;align-items:center;gap:12px;box-shadow:0 0 0 3px var(--rong),0 16px 30px -8px #000000b3;animation:rise .4s var(--ease)}
+.cartbar b{margin-left:auto;font:700 30px/1 var(--display);color:var(--chad)}
+.cartbar #barQty{display:inline-block}
+.bar-plates{display:flex}
+.bar-plates .dish{width:46px;height:46px}
+.bar-plates .dish+.dish{margin-left:-24px}
+@keyframes rise{from{transform:translateY(90px)}}
+.backdrop{position:fixed;inset:0;background:#1f0b0ba6;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
+.backdrop.show{opacity:1;pointer-events:auto}
+
+/* dialogs */
+.dialog{position:fixed;z-index:40;left:50%;top:50%;width:min(450px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--porcelain);transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .2s,visibility .35s;box-shadow:0 40px 90px -20px #000c;outline:0}
+.dialog.show{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.dlg-art{display:grid;place-items:center;height:324px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.dlg-art:active{cursor:grabbing}
+.dlg-art .plate{--p:212px}
+.dlg-art .plate::before{animation:bloom .9s var(--ease)}
+@keyframes bloom{from{transform:scale(.6) rotate(-70deg);opacity:0}}
+.dlg-art .plate .dish{animation:dish .7s var(--ease)}
+@keyframes dish{from{transform:rotate(-70deg) scale(.7);opacity:0}}
+.dlg-close{position:absolute;z-index:2;top:14px;right:14px;border:0;width:42px;height:42px;border-radius:50%;background:var(--porcelain);color:var(--ink);transition:transform .2s}
+.dlg-close:hover{transform:scale(1.1)}
+.dlg-body{padding:24px 28px 26px}
+.dlg-body h3{font:700 36px/1.45 var(--display);color:var(--chad)}
+.dlg-body p{color:var(--muted)}
+.dlg-row{display:flex;gap:14px;align-items:center;margin-top:20px}
+.dialog .stepper{background:var(--glaze)}
+.dlg-row .stepper button{width:44px;height:44px}
+.dlg-row .cta{flex:1;display:flex;justify-content:space-between;padding:14px 22px;white-space:nowrap}
+.served{height:318px;overflow:hidden}
+.served .phan,.served .fachi,.served b{position:absolute;left:50%}
+.served .phan{width:270px;margin-left:-135px;bottom:22px}
+.served .fachi{width:236px;margin-left:-118px;bottom:98px;transform-origin:80% 100%;animation:lift 1.2s .5s var(--ease) both}
+.served b{width:240px;margin-left:-120px;bottom:104px;text-align:center;font:700 68px/1.1 var(--display);color:var(--mark);animation:reveal .7s .75s var(--ease) both}
+@keyframes lift{to{transform:translate(72px,-92px) rotate(21deg)}}
+@keyframes reveal{from{opacity:0;transform:translateY(22px) scale(.7)}}
+.success{text-align:center}
+.success p{margin:4px 0 20px}
+
+.fly{position:fixed;z-index:60;pointer-events:none;will-change:transform}
+.fly .dish{width:100%;height:100%}
+.strewn{position:fixed;z-index:35;top:0;pointer-events:none;background:url(assets/flowers.svg) 0 0/auto 100%}
+.footer{padding-top:118px}
+
+@media(max-width:1100px){
+  .cat-in,.none{padding-right:344px}
+  .cart{width:318px}
+  .plate{--p:112px}
+  .food{gap:4px 28px;padding:20px 0 20px 18px}
+  .food-side{flex-direction:column;align-items:flex-end;gap:12px}
+  .skel{margin:0 344px 40px 18px;height:112px}
+}
+@media(min-width:861px) and (max-height:860px){   /* laptops: price, button and arrows share a line, so the words stay clear of the garland */
+  .hero-copy{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;padding:146px 0 22px}
+  .hero-copy>:is(h1,.hero-note,.feature){width:100%}
+  .hero-nav{flex:1 1 0;min-width:106px;margin-top:18px}
+  .hero-nav span{line-height:1.35;text-wrap:balance}
+}
+@media(min-width:861px) and (max-width:1180px) and (max-height:860px){.hero-nav span{display:none}}
+@media(min-width:861px) and (max-height:760px){   /* more room for the dishes in the cart; their number is in its heading */
+  .cart .sum:not(.total){display:none}
+  .cart-head{padding-top:8px}
+  .cart-foot{padding:4px 24px 14px}
+  .cart .cta{margin-top:12px}
+}
+@media(max-width:860px){
+  .hero{--D:min(130vw,680px);display:block;min-height:0;padding-top:calc(var(--D)*.8)}
+  .table{left:50%;top:calc(var(--D)*-.21);margin-left:calc(var(--D)*-.5)}
+  .steam{left:50%;top:87%}
+  #garland{height:130px;z-index:2}
+  .hero-copy{width:auto;padding:0 0 26px;text-align:center}
+  .hero h1,.hero-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .feature{margin:0}
+  .feature h2{font-size:clamp(38px,11vw,60px);line-height:1.4}
+  .feature p{font-size:17px;margin:0 auto}
+  .hero-buy{justify-content:center;margin-top:14px;gap:22px}
+  .hero-price{font-size:42px}
+  .hero-nav{justify-content:center;margin-top:18px}
+  .hero-nav span{margin:0 6px}
+  .hero-nav #nextDish{order:1}
+  .under-hero{padding-top:54px}
+  .under-hero:has(.tracking:not(.hidden)){padding-top:86px}
+  .cat{scroll-margin-top:calc(var(--top) + 114px);padding:26px 0 34px}
+  .cat+.cat{padding-top:92px;scroll-margin-top:calc(var(--top) + 48px)}
+  .cat h2{font-size:43px}
+  .cat-in,.none{padding-right:0}
+  .skel{margin:0 0 30px}
+  .cart-slot{z-index:auto}
+  .cart-slot>.container{padding:0;height:auto}
+  .cart{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;z-index:35;max-height:90svh;transform:translateY(105%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
+  .cart.open{transform:none;visibility:visible}
+  .close{display:inline-block}
+  .cartbar.show{display:flex}
+  .dialog{top:auto;bottom:0;left:0;width:100%;transform:translateY(105%);opacity:1}
+  .dialog.show{transform:none}
+  .dlg-art{height:282px}.dlg-art .plate{--p:186px}
+  .toast{bottom:96px}
+  .footer{padding:96px 24px 110px}
+}
+@media(max-width:560px){
+  .plate{--p:98px}
+  .food{grid-template-columns:auto minmax(0,1fr);gap:4px 26px;padding:17px 0 17px 14px}
+  .food .plate{grid-row:span 2}
+  .food h3{font-size:27px}
+  .food-body{align-self:end}
+  .food-side{flex-flow:row wrap;align-items:center;justify-content:space-between;align-self:start;gap:8px 12px}
+  .ctl{margin-left:auto}
+}
+@media(max-width:380px){
+  .plate{--p:86px}
+  .food{column-gap:20px;padding-left:6px}
+}
+@media(prefers-reduced-motion:reduce){.served .fachi{transform:translate(72px,-92px) rotate(21deg)}}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="topbar">
+  <nav class="nav container">
+    <a class="brand" href="#hero"><img src="assets/icon.svg" alt=""><b>ครัวละมุน</b><small>อาหารทำสดด้วยใจ</small></a>
+    <div class="nav-right">
+      <button class="nav-btn hidden" id="trackBtn" aria-label="ออเดอร์ของฉัน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span class="txt">ออเดอร์ของฉัน</span><span class="dot" id="trackDot"></span></button>
+      <button class="nav-btn" id="cartBtn" aria-label="ตะกร้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.2 11H6.2zM9 9V7a3 3 0 0 1 6 0v2"/></svg><span class="txt">ตะกร้า</span><span class="dot hidden" id="cartDot">0</span></button>
+    </div>
+  </nav>
+  <div class="edge"></div>
+</header>
+
+<main>
+  <section class="hero lai lai-phum t-chad" id="hero">
+    <canvas id="garland" aria-hidden="true"></canvas>
+    <div class="container"><div class="hero-copy" id="heroCopy">
+      <h1>มื้อนี้ให้เราดูแลนะ</h1>
+      <p class="hero-note"><span class="taking">เปิดรับออเดอร์</span>วัตถุดิบสดใหม่ทุกวัน</p>
+      <div class="feature" aria-live="polite">
+        <h2 id="heroName">ครัวละมุน</h2>
+        <p id="heroDesc">อาหารจานโปรด ปรุงสดใหม่ทุกออเดอร์</p>
+      </div>
+      <div class="hero-buy hidden" id="heroBuy"><span class="hero-price" id="heroPrice"></span><span id="heroCtl"></span></div>
+      <div class="hero-nav hidden" id="heroNav">
+        <button class="round" id="prevDish" aria-label="จานก่อนหน้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button class="round" id="nextDish" aria-label="จานถัดไป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        <span>ลากโต๊ะเพื่อหมุนดูเมนู</span>
+      </div>
+    </div></div>
+    <div class="table" id="table">
+      <div class="tabletop" id="tabletop"></div>
+      <div class="glint" id="glint"><i id="glintLight"></i></div>
+      <div class="medal"><span>ครัวละมุน</span></div>
+      <div class="gloss"></div>
+      <div id="seats"></div>
+      <div class="steam" id="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="hem"></div>
+  </section>
+
+  <div class="under-hero">
+    <section id="trackingSection" class="tracking container hidden">
+      <h2>ออเดอร์ของฉัน <small>สถานะอัปเดตให้อัตโนมัติ</small></h2>
+      <div class="track-list" id="trackingOrders"></div>
+    </section>
+  </div>
+
+  <div class="tabbar"><div class="tabbar-in container">
+    <div class="tabs" id="tabs"></div>
+    <div class="search" id="searchBox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="ค้นหาเมนูอาหาร" autocomplete="off" aria-label="ค้นหาเมนู"><button id="clearSearch" aria-label="ล้างคำค้นหา">✕</button></div>
+  </div></div>
+
+  <div class="layout" id="layout">
+    <div id="menu"><div class="loading container"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+    <div class="cart-slot"><div class="container">
+      <aside class="cart" id="cart" aria-label="ตะกร้า">
+        <div class="edge"></div>
+        <div class="cart-head"><h2>ตะกร้าของคุณ <span id="cartCount"></span></h2><div><button class="clear hidden" id="clearCart">ล้างตะกร้า</button><button class="close" id="closeCart" aria-label="ปิด">✕</button></div></div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-foot hidden" id="cartFoot">
+          <div class="sum"><span>จำนวนทั้งหมด</span><span id="sumQty"></span></div>
+          <div class="sum total"><span>ยอดรวมสุทธิ</span><span id="sumTotal"></span></div>
+          <div class="field"><label for="customerName">ชื่อผู้สั่งอาหาร</label><input id="customerName" maxlength="50" placeholder="เช่น คุณสมชาย" autocomplete="name"></div>
+          <button class="cta wide" id="submitBtn">สั่งอาหาร</button>
+        </div>
+        <div class="edge"></div>
+      </aside>
+    </div></div>
+  </div>
+</main>
+<footer class="footer lai lai-phum t-chad">ครัวละมุน ปรุงด้วยใจ เสิร์ฟด้วยความสุข</footer>
+
+<button class="cartbar" id="cartBar"><span class="bar-plates" id="barPlates"></span><span>ดูตะกร้า <span id="barQty">0</span> จาน</span><b id="barTotal"></b></button>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/theme.js"></script>
 <script>
-let menu=[];
-let cart={},category='ทั้งหมด';const cats=['ทั้งหมด','จานเดียว','เส้น','กับข้าว','เครื่องดื่ม'];const money=n=>'฿'+Number(n).toLocaleString('th-TH');
-function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="chip ${category===c?'selected':''}" onclick="category='${c}';renderFilters();renderMenu()">${c}</button>`).join('')}
-function renderMenu(){const q=document.getElementById('search').value.trim().toLowerCase();const list=menu.filter(x=>(category==='ทั้งหมด'||x.cat===category)&&x.name.toLowerCase().includes(q));document.getElementById('menuGrid').innerHTML=list.map(x=>`<article class="food-card"><div class="food-art ${x.tone}">${x.emoji}${x.tag?`<span class="badge">✦ ${x.tag}</span>`:''}</div><div class="food-info"><h3>${x.name}</h3><p>${x.desc}</p><div class="food-bottom"><span class="price">${money(x.price)} <small>/ จาน</small></span><button class="add" aria-label="เพิ่ม ${x.name}" onclick="add(${x.id})">+</button></div></div></article>`).join('')||'<p>ไม่พบเมนูที่ค้นหา</p>'}
-function add(id){cart[id]=(cart[id]||0)+1;renderCart()}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
-function renderCart(){const items=Object.entries(cart).map(([id,q])=>({food:menu.find(x=>x.id===+id),qty:q}));const qty=items.reduce((a,x)=>a+x.qty,0),total=items.reduce((a,x)=>a+x.food.price*x.qty,0);document.getElementById('cartCount').textContent=qty+' รายการ';let html='';if(!items.length)html='<div class="cart-empty"><span>🛍️</span><strong>ยังไม่มีรายการอาหาร</strong><small>เลือกเมนูที่ชอบเพื่อเริ่มสั่งได้เลย</small></div>';else html=`<div class="cart-list">${items.map(({food,qty})=>`<div class="cart-row"><div class="row-top"><span>${food.name}</span><span>${money(food.price*qty)}</span></div><div class="row-controls"><div class="qty"><button onclick="change(${food.id},-1)">−</button>${qty}<button onclick="change(${food.id},1)">+</button></div><span class="row-total">${money(food.price)} / จาน</span></div></div>`).join('')}</div><div class="summary"><div class="sum-line"><span>จำนวนทั้งหมด</span><span>${qty} จาน</span></div><div class="sum-line total"><span>ยอดรวมสุทธิ</span><span>${money(total)}</span></div></div><div class="customer"><label for="customerName">ชื่อผู้สั่งอาหาร</label><input id="customerName" maxlength="50" placeholder="เช่น คุณสมชาย"></div><button class="submit" onclick="submitOrder()">ส่งรายการให้ Admin&nbsp; →</button>`;document.getElementById('cartContent').innerHTML=html}
-async function submitOrder(){const name=document.getElementById('customerName').value.trim();if(!name){document.getElementById('customerName').focus();toast('กรุณากรอกชื่อผู้สั่งอาหาร');return}const items=Object.entries(cart).map(([id,qty])=>({menuId:Number(id),qty}));if(!items.length)return;const button=document.querySelector('.submit');button.disabled=true;button.textContent='กำลังส่งออเดอร์…';try{const response=await fetch('/api/v1/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,items})});const result=await response.json();if(!response.ok)throw new Error(result.error||'ส่งออเดอร์ไม่สำเร็จ');try{const ids=trackedIds().filter(id=>id!==result.id);localStorage.setItem('lamoon_customer_orders',JSON.stringify([result.id,...ids].slice(0,10)));await renderTracking()}catch{}cart={};renderCart();if(!document.getElementById('trackingSection').classList.contains('hidden'))document.getElementById('trackingSection').scrollIntoView({behavior:'smooth',block:'center'});toast(`ส่งออเดอร์ #${result.id} แล้ว ร้านรับเข้าครัวอัตโนมัติ ✓`)}catch(error){toast(error.message==='Failed to fetch'?'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่':error.message)}finally{const current=document.querySelector('.submit');if(current){current.disabled=false;current.textContent='ส่งรายการให้ Admin  →'}}}
-function trackedIds(){try{return JSON.parse(localStorage.getItem('lamoon_customer_orders')||'[]').filter(id=>Number.isInteger(id)).slice(0,10)}catch{return []}}
-async function renderTracking(){const ids=trackedIds(),section=document.getElementById('trackingSection');if(!ids.length){section.classList.add('hidden');return}section.classList.remove('hidden');const results=await Promise.all(ids.map(async id=>{try{const response=await fetch('/api/v1/orders/'+id);if(!response.ok)throw new Error();return await response.json()}catch{return {id,missing:true}}}));document.getElementById('trackingOrders').innerHTML=results.map(o=>o.missing?`<div class="track-row"><div class="track-info"><strong>ออเดอร์ #${o.id}</strong><small>ไม่พบออเดอร์ อาจถูกลบแล้ว</small></div></div>`:`<div class="track-row"><div class="track-info"><strong>ออเดอร์ #${o.id}</strong><small>${o.items.map(i=>`${esc(i.name)} × ${i.qty}`).join(' · ')}</small><div class="track-total">รวม ${money(o.total)}</div></div><span class="track-status ${o.status==='ready'?'ready':''}">${o.status==='ready'?'อาหารเสร็จแล้ว':'รับออเดอร์แล้ว · กำลังทำ'}</span></div>`).join('')}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}let toastTimer;function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
-renderFilters();renderMenu();renderCart();renderTracking();setInterval(renderTracking,8000);fetch('/api/v1/menu').then(r=>{if(!r.ok)throw new Error();return r.json()}).then(items=>{menu=items;renderMenu()}).catch(()=>toast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'));
-</script></body></html>
+const store = {
+  get(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+};
+const MAX_QTY = 99, isMobile = () => matchMedia('(max-width:860px)').matches;
+
+/* colours: the tones live in assets/theme.css. A dish without its own tone, and every category, takes the next one in turn. */
+const TONES = ['khram', 'banyen', 'khiao', 'rong', 'sen', 'muang', 'huaped', 'chad'];
+const DISH_TONE = {kaprao: 'chad', garlicpork: 'khram', friedrice: 'banyen', padthai: 'huaped', tomyum: 'sen', greencurry: 'khiao', thaitea: 'muang', limesoda: 'rong'};
+const toneOf = x => 't-' + (DISH_TONE[x.art] || TONES[menu.indexOf(x) % TONES.length]);
+const catTone = i => 't-' + TONES[i % TONES.length];
+
+let menu = [], cart = store.get('lamoon_cart', {}), query = '';
+let dialogItem = null, dialogQty = 1;
+if (typeof cart !== 'object' || Array.isArray(cart)) cart = {};
+
+/* ---------- small helpers ---------- */
+function mark(text) {
+  const q = query.trim(), s = String(text).replace(/ ๆ/g, '\u00a0ๆ'), i = q ? s.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
+}
+function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+function fly(food, from) {   // the dish itself is carried from where it was tapped to the cart
+  if (!from || !from.animate || calm()) return;
+  const a = from.getBoundingClientRect();
+  let target = isMobile() ? $('cartBar') : $('cartCount'), b = target.getBoundingClientRect();
+  if (!isMobile() && (b.top < 80 || b.bottom > innerHeight)) { target = $('cartBtn'); b = target.getBoundingClientRect(); }
+  if (!a.width || !b.width) return;
+  const el = document.createElement('div');
+  el.className = 'fly'; el.innerHTML = dishHtml(food);
+  el.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.width}px`;
+  document.body.appendChild(el);
+  const dx = (isMobile() ? b.left + 32 : b.left + b.width / 2) - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.width / 2;
+  el.animate([
+    {transform: 'none', opacity: 1, easing: 'cubic-bezier(.3,0,.6,1)'},
+    {transform: `translate(${dx * .45}px,${Math.min(0, dy) * .75 - 46}px) scale(.72) rotate(110deg)`, opacity: 1, offset: .5, easing: 'cubic-bezier(.4,0,.8,.6)'},
+    {transform: `translate(${dx}px,${dy}px) scale(${26 / a.width}) rotate(260deg)`, opacity: .5},
+  ], {duration: 760}).onfinish = () => el.remove();
+}
+function strewFlowers() {   // flowers are strewn over the page when an order goes in
+  if (calm()) return;
+  for (let i = 0; i < 34; i++) {
+    const el = document.createElement('i'), size = 22 + Math.random() * 26, sway = Math.random() * 160 - 80;
+    el.className = 'strewn';
+    el.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;background-position:${[0, 1, 2, 4, 5][i % 5] * 20}% 0`;
+    document.body.appendChild(el);
+    el.animate([{transform: `translateY(-60px) rotate(0)`}, {transform: `translate(${sway}px,${innerHeight + 60}px) rotate(${sway * 5}deg)`}],
+      {duration: 2600 + Math.random() * 2200, delay: 500 + Math.random() * 1100, easing: 'cubic-bezier(.4,.1,.8,.9)', fill: 'backwards'}).onfinish = () => el.remove();
+  }
+}
+function ding() {
+  try {
+    const ctx = ding.ctx = ding.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    [784, 1047, 1319].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), at = ctx.currentTime + i * 0.14;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.22, at + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.32);
+      osc.connect(gain).connect(ctx.destination); osc.start(at); osc.stop(at + 0.35);
+    });
+  } catch {}
+  if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+}
+
+/* ---------- garlands: flowers threaded on strings that swing with the pointer, the scroll and the table ---------- */
+const garland = (() => {
+  const canvas = $('garland'), ctx = canvas.getContext('2d'), sheet = document.createElement('canvas');
+  const CELL = 120, JASMINE = 0, MARIGOLD = 1, ROSE = 2, LEAVES = 3, ORCHID = 4, CROWN = 5;
+  const SIZE = {[JASMINE]: 19, [MARIGOLD]: 33, [ROSE]: 32, [LEAVES]: 38, [ORCHID]: 34, [CROWN]: 24};
+  const TASSEL = [JASMINE, JASMINE, JASMINE, CROWN, JASMINE, JASMINE, ROSE, ORCHID];
+  let strings = [], unit = 1, width = 0, room = 0, wind = 0, raf = 0, last = 0, quiet = 0, scrolled = scrollY;
+
+  const picture = new Image();
+  picture.onload = () => {                                  // drawn once with its shadow, then copied for every flower
+    sheet.width = CELL * 6; sheet.height = CELL;
+    const g = sheet.getContext('2d');
+    g.shadowColor = '#0008'; g.shadowBlur = 7; g.shadowOffsetY = 5;
+    for (let i = 0; i < 6; i++) g.drawImage(picture, i * 160, 0, 160, 160, i * CELL + 14, 12, CELL - 28, CELL - 28);
+    hang();
+  };
+  picture.src = 'assets/flowers.svg';
+
+  function thread(kinds, x, y, toX, toY) {                  // one string; toX is given when both ends are tied up
+    const points = [{x, y, tied: true, gap: 0}];
+    let before = 0;
+    kinds.forEach(kind => {
+      const size = SIZE[kind] * unit, gap = (before + size) * .41;
+      before = size;
+      points.push({x: x + points.length, y: y + gap * points.length, kind, size, gap});
+    });
+    if (toX !== undefined) {
+      points.push({x: toX, y: toY, tied: true, gap: before * .41});
+      const n = points.length - 1;
+      points.forEach((p, i) => { p.x = x + (toX - x) * i / n; p.y = y + Math.sin(i / n * Math.PI) * 60 * unit; });
+    }
+    points.forEach(p => { p.oldX = p.x; p.oldY = p.y; });
+    return points;
+  }
+  function hang() {
+    if (!sheet.width) return;
+    const box = canvas.getBoundingClientRect(), scale = Math.min(2, devicePixelRatio || 1);
+    width = box.width; room = canvas.parentElement.clientHeight;   // smaller flowers in a low window, or they would hang over the words
+    unit = isMobile() ? .7 : Math.min(1.12, Math.max(.84, width / 1366), Math.max(.62, room / 690));
+    canvas.width = Math.round(width * scale); canvas.height = Math.round(box.height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const count = Math.max(2, Math.round(width / (250 * unit))), span = width / count;
+    strings = [];
+    for (let i = 0; i < count; i++) {
+      const half = [];
+      let length = 0;
+      while (length < span * .56) {
+        const kind = half.length % 6 === 5 ? CROWN : JASMINE;
+        half.push(kind); length += SIZE[kind] * unit * .82;
+      }
+      strings.push(thread([...half.reverse(), i % 2 ? ROSE : MARIGOLD, ...half.slice().reverse()], i * span, -4, (i + 1) * span, -4));
+    }
+    for (let i = 0; i <= count; i++) strings.push(thread(i % 2 ? TASSEL : [...TASSEL.slice(0, 6), MARIGOLD, LEAVES], i * span, -4));
+    for (let i = 0; i < 240; i++) step();                   // let everything fall into place before it is shown
+    draw(); wake();
+  }
+  function step() {
+    let motion = 0;
+    for (const points of strings) {
+      for (const p of points) {
+        if (p.tied) continue;
+        const vx = (p.x - p.oldX) * .982 + wind * .05, vy = (p.y - p.oldY) * .982;
+        p.oldX = p.x; p.oldY = p.y;
+        p.x += vx; p.y += vy + .34;
+        motion = Math.max(motion, Math.abs(vx) + Math.abs(vy));
+      }
+      for (let k = 0; k < 12; k++) for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .001;
+        const pull = (d - b.gap) / d * (a.tied || b.tied ? 1 : .5);
+        if (!a.tied) { a.x += dx * pull; a.y += dy * pull; }
+        if (!b.tied) { b.x -= dx * pull; b.y -= dy * pull; }
+      }
+    }
+    return motion;
+  }
+  function draw() {
+    ctx.clearRect(0, 0, width, 400);
+    for (const points of strings) for (let i = points.length - 1; i > 0; i--) {
+      const p = points[i], before = points[i - 1], after = points[i + 1] || p;
+      if (p.tied) continue;
+      const full = p.size * CELL / (CELL - 28);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.atan2(after.y - before.y, after.x - before.x) - Math.PI / 2);
+      ctx.drawImage(sheet, p.kind * CELL, 0, CELL, CELL, -full / 2, -full / 2, full, full);
+      ctx.restore();
+    }
+  }
+  function frame(now) {
+    raf = 0;
+    let steps = Math.min(4, Math.max(1, Math.round((now - last) / 16.7))), motion = 0;
+    last = now;
+    while (steps--) motion = step();
+    draw();
+    quiet = motion < .05 && !wind ? quiet + 1 : 0;
+    if (quiet < 20) raf = requestAnimationFrame(frame);     // rests once the flowers hang still
+  }
+  function wake() {
+    quiet = 0;
+    if (!raf && strings.length && !calm()) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function push(x, y, dx, dy, reach) {
+    let touched = false;
+    for (const points of strings) for (const p of points) {
+      const d = Math.hypot(p.x - x, p.y - y);
+      if (p.tied || d > reach) continue;
+      p.oldX -= dx * (1 - d / reach); p.oldY -= dy * (1 - d / reach); touched = true;
+    }
+    if (touched) wake();
+  }
+  const limit = (n, most) => Math.max(-most, Math.min(most, n));
+  $('hero').addEventListener('pointermove', event => {
+    const box = canvas.getBoundingClientRect();
+    push(event.clientX - box.left, event.clientY - box.top, limit(event.movementX * .3, 7), limit(event.movementY * .3, 7), 90);
+  }, {passive: true});
+  addEventListener('scroll', () => {
+    const by = limit(scrollY - scrolled, 40); scrolled = scrollY;
+    if (scrollY < 500 && !calm()) { strings.forEach(points => points.forEach((p, i) => { if (!p.tied) p.oldX += by * .02 * (i % 2 ? 1 : .6); })); wake(); }
+  }, {passive: true});
+  let resizing;
+  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { if (Math.abs(canvas.clientWidth - width) > 1 || !isMobile() && Math.abs(canvas.parentElement.clientHeight - room) > 20) hang(); }, 120); });
+  return {blow(speed) { wind = Math.abs(speed) < 12 ? 0 : limit(speed / 260, 2.4); if (wind) wake(); }};
+})();
+
+/* ---------- light: the glass on the table glints with the pointer and with scrolling ---------- */
+const light = {x: .3, y: .15, queued: false};
+function shine() {
+  light.queued = false;
+  $('glintLight').style.transform = `rotate(${(light.x * 220 + light.y * 90 + scrollY * .12 - table.angle * 1.7).toFixed(1)}deg)`;
+}
+function queueShine() { if (!light.queued) { light.queued = true; requestAnimationFrame(shine); } }
+addEventListener('pointermove', event => {
+  const box = $('table').getBoundingClientRect();
+  if (calm() || box.bottom < 0) return;
+  light.x = event.clientX / innerWidth; light.y = event.clientY / innerHeight;
+  $('table').style.setProperty('--lx', ((event.clientX - box.left) / box.width * 100).toFixed(1) + '%');
+  $('table').style.setProperty('--ly', ((event.clientY - box.top) / box.height * 100).toFixed(1) + '%');
+  queueShine();
+}, {passive: true});
+
+/* ---------- the revolving table ---------- */
+const table = {items: [], step: 45, angle: 0, vel: 0, target: 0, stiff: 70, front: -1, raf: 0, last: 0, drag: null, moved: false};
+const frontAngle = () => isMobile() ? 90 : 180;             // where the featured dish stops: beside the text, or above it on phones
+const wrap = a => ((a + 180) % 360 + 360) % 360 - 180;
+const snapTo = i => { const goal = frontAngle() - i * table.step; return table.angle + wrap(goal - table.angle); };
+const nearest = angle => ((Math.round((frontAngle() - angle) / table.step) % table.items.length) + table.items.length) % table.items.length;
+
+function buildTable() {
+  table.items = menu.slice(0, 10);                          // more than ten plates would not fit around the table
+  if (!table.items.length) return;
+  table.step = 360 / table.items.length;
+  $('seats').innerHTML = table.items.map((x, i) => `<button class="seat" data-seat="${i}" tabindex="-1" aria-label="${esc(x.name)}">${dishHtml(x)}</button>`).join('');
+  $('heroBuy').classList.remove('hidden'); $('heroNav').classList.remove('hidden');
+  table.target = frontAngle();
+  if (calm()) { table.angle = table.target; drawTable(); return; }
+  table.angle = table.target + 150; table.stiff = 18;       // opening turn
+  drawTable(); runTable();
+}
+function drawTable() {
+  const size = $('table').clientWidth, n = table.items.length;
+  if (!n) return;
+  const small = Math.min(.54, 2 * .3 * Math.sin(Math.PI / n) * .8 / .35);
+  [...$('seats').children].forEach((seat, i) => {
+    const a = table.angle + i * table.step, off = Math.abs(wrap(a - frontAngle())) / table.step;
+    const near = off >= 1 ? 0 : (1 + Math.cos(Math.PI * off)) / 2;
+    const radius = (.325 + .035 * near) * size, rad = a * Math.PI / 180;
+    seat.style.transform = `translate(${(Math.cos(rad) * radius).toFixed(2)}px,${(Math.sin(rad) * radius).toFixed(2)}px) rotate(${table.angle.toFixed(2)}deg) scale(${(small + (1 - small) * near).toFixed(4)})`;
+  });
+  $('tabletop').style.transform = $('glint').style.transform = `rotate(${table.angle.toFixed(2)}deg)`;
+  shine();
+  garland.blow(calm() ? 0 : table.vel);
+  const front = nearest(table.angle);
+  if (front !== table.front) { table.front = front; renderFeature(); }
+}
+function runTable() {
+  cancelAnimationFrame(table.raf);
+  $('steam').classList.remove('on');
+  table.last = performance.now();
+  table.raf = requestAnimationFrame(function step(now) {
+    let dt = Math.min(.1, Math.max(0, (now - table.last) / 1000));
+    table.last = now;
+    if (!table.drag) {
+      for (; dt > 0; dt -= .008) {                          // spring towards the resting dish, in small steps so it stays stable
+        const h = Math.min(dt, .008);
+        table.vel += (-table.stiff * (table.angle - table.target) - 1.85 * Math.sqrt(table.stiff) * table.vel) * h;
+        table.angle += table.vel * h;
+      }
+      if (Math.abs(table.angle - table.target) < .08 && Math.abs(table.vel) < 1) {
+        table.angle = table.target = wrap(table.target); table.vel = 0; table.stiff = 70;
+        drawTable();
+        $('steam').classList.toggle('on', table.items[table.front].cat !== 'เครื่องดื่ม');
+        return;
+      }
+    }
+    drawTable();
+    table.raf = requestAnimationFrame(step);
+  });
+}
+function turnTo(i) {
+  table.target = snapTo(i); table.stiff = 70;
+  if (calm()) { table.angle = table.target; drawTable(); } else runTable();
+}
+const turnBy = d => turnTo((nearest(table.target) + d + table.items.length) % table.items.length);
+function renderFeature() {   // the dish in front: its name, its price and its colour on the whole hero
+  const x = table.items[table.front];
+  $('hero').className = 'hero lai lai-phum ' + toneOf(x);
+  $('heroName').textContent = x.name; $('heroDesc').textContent = x.desc; $('heroPrice').textContent = money(x.price);
+  [...$('seats').children].forEach((seat, i) => seat.classList.toggle('front', i === table.front));
+  if (!calm()) ['heroName', 'heroDesc', 'heroPrice'].forEach((id, i) => $(id).animate(
+    [{opacity: 0, transform: isMobile() ? 'translateY(12px)' : 'translateX(26px)'}, {opacity: 1, transform: 'none'}],
+    {duration: 420, delay: i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'}));
+  renderHeroControl();
+}
+function renderHeroControl() {
+  const x = table.items[table.front];
+  if (x) keepFocus($('heroCtl'), cart[x.id] ? stepperHtml(x.id, cart[x.id]) : `<button class="cta" data-act="inc" data-id="${x.id}">เพิ่มลงตะกร้า</button>`);
+}
+const pointerAngle = event => {
+  const box = $('table').getBoundingClientRect(), x = event.clientX - box.left - box.width / 2, y = event.clientY - box.top - box.height / 2;
+  return Math.hypot(x, y) < 40 ? null : Math.atan2(y, x) * 180 / Math.PI;
+};
+$('table').addEventListener('pointerdown', event => {
+  table.moved = false;
+  if (event.button || !table.items.length) return;
+  table.drag = {id: event.pointerId, from: pointerAngle(event), x: event.clientX, y: event.clientY, t: event.timeStamp, live: false};
+});
+$('table').addEventListener('pointermove', event => {
+  const drag = table.drag;
+  if (!drag || event.pointerId !== drag.id) return;
+  if (!drag.live) {
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+    drag.live = table.moved = true; table.vel = 0; drag.from = pointerAngle(event); drag.t = event.timeStamp;
+    $('table').setPointerCapture(event.pointerId); $('table').classList.add('dragging');
+    $('steam').classList.remove('on'); cancelAnimationFrame(table.raf);
+    return;
+  }
+  const now = pointerAngle(event);
+  if (now === null || drag.from === null) { drag.from = now; return; }
+  const delta = wrap(now - drag.from), dt = Math.max(1, event.timeStamp - drag.t) / 1000;
+  table.angle += delta; table.vel = table.vel * .6 + delta / dt * .4;
+  drag.from = now; drag.t = event.timeStamp;
+  drawTable();
+});
+function release(event) {
+  const drag = table.drag;
+  if (!drag || event.pointerId !== drag.id) return;
+  table.drag = null;
+  if (!drag.live) return;
+  $('table').classList.remove('dragging');
+  if (event.timeStamp - drag.t > 90) table.vel = 0;        // held still before letting go
+  table.vel = Math.max(-900, Math.min(900, table.vel));
+  const aim = table.angle + table.vel * .28;
+  table.target = aim + wrap(frontAngle() - nearest(aim) * table.step - aim); table.stiff = 34;
+  if (calm()) { table.angle = table.target; table.vel = 0; drawTable(); } else runTable();
+}
+$('table').addEventListener('pointerup', release);
+$('table').addEventListener('pointercancel', release);
+$('table').addEventListener('click', event => {
+  const seat = event.target.closest('.seat');
+  if (table.moved || !seat) return;                         // the end of a drag is not a tap
+  const i = Number(seat.dataset.seat);
+  if (i === table.front) openItem(table.items[i].id); else turnTo(i);
+});
+$('prevDish').addEventListener('click', () => turnBy(-1));
+$('nextDish').addEventListener('click', () => turnBy(1));
+let wasMobile = isMobile();
+addEventListener('resize', () => {
+  if (!table.items.length) return;
+  if (wasMobile !== isMobile()) { wasMobile = isMobile(); table.target = table.angle = frontAngle() - table.front * table.step; table.vel = 0; }
+  drawTable(); spy();
+});
+
+/* ---------- menu ---------- */
+const plus = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const stepperHtml = (id, qty) => `<span class="stepper"><button data-act="dec" data-id="${id}" aria-label="ลดจำนวน">−</button><span>${qty}</span><button data-act="inc" data-id="${id}" aria-label="เพิ่มจำนวน">+</button></span>`;
+const controlHtml = x => cart[x.id] ? stepperHtml(x.id, cart[x.id]) : `<button class="add" data-act="inc" data-id="${x.id}" aria-label="เพิ่ม ${esc(x.name)}">${plus}</button>`;
+function keepFocus(box, html) {   // swap the contents without dropping keyboard focus
+  const active = box.contains(document.activeElement) ? document.activeElement.dataset : null;
+  box.innerHTML = html;
+  if (active && active.act) (box.querySelector(`[data-act="${active.act}"][data-id="${active.id}"]`) || box.querySelector(`[data-id="${active.id}"]`))?.focus({preventScroll: true});
+}
+function foodHtml(x) {
+  return `<article class="food ${cart[x.id] ? 'in-cart' : ''}" data-id="${x.id}" data-act="open" tabindex="0">
+    <span class="plate">${dishHtml(x)}</span>
+    <div class="food-body"><h3><span>${mark(x.name)}</span>${x.tag ? `<span class="tag">${esc(x.tag)}</span>` : ''}</h3><p>${mark(x.desc)}</p></div>
+    <div class="food-side"><span class="price">${money(x.price)}</span><span class="ctl">${controlHtml(x)}</span></div>
+  </article>`;
+}
+const categories = () => [...new Set(menu.map(x => x.cat))];
+const bandHtml = (title, list, tone, layer, id) => `<section class="cat lai ${tone}" style="z-index:${layer}" ${id}><div class="cat-in container"><h2>${esc(title)} <small>${list.length} เมนู</small></h2><div>${list.map(foodHtml).join('')}</div></div><div class="hem"></div></section>`;
+
+function renderMenu() {
+  const q = query.trim().toLowerCase();
+  $('searchBox').classList.toggle('has', !!query);
+  if (!menu.length) return;
+  if (q) {
+    const list = menu.filter(x => (x.name + ' ' + x.desc + ' ' + x.cat).toLowerCase().includes(q));
+    $('menu').innerHTML = list.length
+      ? bandHtml('ผลการค้นหา', list, 't-khram', 1, '')
+      : `<div class="none container"><strong>ไม่พบเมนู “${esc(query.trim())}”</strong>ลองค้นหาด้วยคำอื่น<br><button class="link-btn" data-act="clear-search">ดูเมนูทั้งหมด</button></div>`;
+  } else {
+    const cats = categories();
+    $('menu').innerHTML = cats.map((c, i) => bandHtml(c, menu.filter(x => x.cat === c), catTone(i), cats.length - i, `id="cat-${i}"`)).join('');
+  }
+  spy();
+}
+function renderTabs() {
+  $('tabs').innerHTML = categories().map((c, i) => `<button class="tab ${catTone(i)}" data-cat="${i}">${esc(c)}</button>`).join('') + '<span class="tab-pill" id="tabPill"></span>';
+}
+function spy() {   // highlight the category currently on screen
+  const tabs = [...document.querySelectorAll('.tab')], pill = $('tabPill');
+  if (!pill) return;
+  pill.style.opacity = query.trim() ? 0 : 1;
+  if (query.trim()) return tabs.forEach(t => t.classList.remove('active'));
+  const edge = $('tabs').closest('.tabbar').getBoundingClientRect().bottom + 70;
+  let current = 0;
+  document.querySelectorAll('.cat[id]').forEach((s, i) => { if (s.getBoundingClientRect().top <= edge) current = i; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = tabs.length - 1;
+  tabs.forEach((t, i) => {
+    const on = i === current;
+    if (on && !t.classList.contains('active')) $('tabs').scrollTo({left: t.offsetLeft - 60, behavior: calm() ? 'auto' : 'smooth'});
+    t.classList.toggle('active', on);
+    if (on) movePill(t);
+  });
+}
+
+/* ---------- cart ---------- */
+function plateNear(el) {   // the picture a "+" button belongs to, so the right plate takes off
+  if (el.closest('.hero')) return document.querySelector('.seat.front');
+  const card = el.closest('.food');
+  return card ? card.querySelector('.plate') : null;
+}
+function setQty(id, qty, from) {
+  const food = menu.find(x => x.id === id);
+  if (!food) return;
+  const before = cart[id] || 0;
+  if (qty > MAX_QTY) { qty = MAX_QTY; toast(`สั่งได้สูงสุด ${MAX_QTY} จานต่อเมนู`); }
+  if (qty <= 0) delete cart[id]; else cart[id] = qty;
+  store.set('lamoon_cart', cart);
+  // update just this card so the page does not jump
+  document.querySelectorAll(`.food[data-id="${id}"]`).forEach(card => {
+    card.classList.toggle('in-cart', !!cart[id]);
+    keepFocus(card.querySelector('.ctl'), controlHtml(food));
+  });
+  renderHeroControl();
+  renderCart();
+  if ((cart[id] || 0) > before) { fly(food, from); bump($('cartDot')); bump($('barQty')); bump($('cartCount')); }
+}
+function cartItems() {
+  return Object.entries(cart).map(([id, qty]) => ({food: menu.find(x => x.id === +id), qty})).filter(x => x.food);
+}
+let shownInCart = new Set();
+function renderCart() {
+  const items = cartItems(), qty = items.reduce((a, x) => a + x.qty, 0), total = items.reduce((a, x) => a + x.food.price * x.qty, 0);
+  $('cartCount').textContent = qty || '';
+  $('cartDot').textContent = qty; $('cartDot').classList.toggle('hidden', !qty);
+  $('barQty').textContent = qty; countTo($('barTotal'), total);
+  $('barPlates').innerHTML = items.slice(-3).map(x => dishHtml(x.food)).join('');
+  $('cartBar').classList.toggle('show', qty > 0);
+  $('cartFoot').classList.toggle('hidden', !qty);
+  $('clearCart').classList.toggle('hidden', !qty);
+  $('sumQty').textContent = qty + ' จาน'; countTo($('sumTotal'), total);
+  keepFocus($('cartBody'), items.length
+    ? items.map(({food, qty}) => `<div class="cart-row ${shownInCart.has(food.id) ? '' : 'enter'}">${dishHtml(food)}<div class="info"><b>${esc(food.name)}</b><small>${money(food.price * qty)}</small></div>${stepperHtml(food.id, qty)}</div>`).join('')
+    : '<div class="cart-empty"><img src="assets/dishes/plate.svg" alt=""><strong>ตะกร้ายังว่างอยู่</strong>แตะ + ที่เมนูเพื่อเริ่มสั่งได้เลย</div>');
+  shownInCart = new Set(items.map(x => x.food.id));
+  if (!qty && $('cart').classList.contains('open')) closeCart();
+}
+function openCart() {
+  if (isMobile()) { $('cart').classList.add('open'); showBackdrop(); return; }
+  const box = $('cart').getBoundingClientRect();
+  if (box.top < 0 || box.bottom > innerHeight) $('layout').scrollIntoView({block: 'start'});
+  $('cart').classList.add('flash'); setTimeout(() => $('cart').classList.remove('flash'), 1300);
+}
+function closeCart() { $('cart').classList.remove('open'); hideBackdrop(); }
+function showBackdrop() { $('backdrop').classList.add('show'); document.body.classList.add('lock'); }
+function hideBackdrop() {
+  if ($('cart').classList.contains('open') || $('dialog').classList.contains('show')) return;
+  $('backdrop').classList.remove('show'); document.body.classList.remove('lock');
+}
+
+/* ---------- dialogs ---------- */
+let returnFocus = null;
+function showDialog(html) {
+  if (!$('dialog').classList.contains('show')) returnFocus = document.activeElement;
+  $('dialog').innerHTML = html; $('dialog').scrollTop = 0;
+  $('dialog').classList.add('show'); showBackdrop();
+  $('page').inert = true;                                   // keep keyboard focus inside the dialog
+  $('dialog').focus({preventScroll: true});
+}
+function closeDialog() {
+  if (!$('dialog').classList.contains('show')) return;
+  $('dialog').classList.remove('show'); $('page').inert = false; dialogItem = null; hideBackdrop();
+  if (returnFocus && returnFocus.isConnected) returnFocus.focus({preventScroll: true});
+}
+const closeButton = '<button class="dlg-close" data-act="close" aria-label="ปิด">✕</button>';
+function openItem(id) {
+  const x = dialogItem = menu.find(x => x.id === id);
+  if (!x) return;
+  dialogQty = 1; dishTurn = 0;
+  const have = cart[x.id] || 0;
+  showDialog(`<div class="dlg-art lai ${toneOf(x)}" id="dlgArt"><span class="plate open">${dishHtml(x)}</span></div>${closeButton}<div class="edge"></div>
+    <div class="dlg-body"><h3 id="dlgTitle">${esc(x.name)}</h3><p>${esc(x.desc)}</p>${have ? `<p>มีในตะกร้าแล้ว ${have} จาน</p>` : ''}
+    <div class="dlg-row"><span class="stepper"><button data-act="dq" data-d="-1" aria-label="ลดจำนวน">−</button><span id="dlgQty">1</span><button data-act="dq" data-d="1" aria-label="เพิ่มจำนวน">+</button></span>
+    <button class="cta" data-act="dadd"><span>เพิ่มลงตะกร้า</span><span id="dlgTotal" data-v="${x.price}">${money(x.price)}</span></button></div></div>`);
+}
+let dishTurn = 0;
+$('dialog').addEventListener('pointermove', event => {      // drag the plate to look at it from another side
+  if (!event.buttons || !event.target.closest('.dlg-art')) return;
+  dishTurn += event.movementX * .7;
+  $('dlgArt').querySelector('.dish').style.transform = `rotate(${dishTurn}deg)`;
+});
+function openSuccess(order) {   // the food cover is lifted off a golden tray, and the order number is under it
+  showDialog(`<div class="served lai lai-phum t-chad" aria-hidden="true"><img class="phan" src="assets/phan.svg" alt=""><b>#${order.id}</b><img class="fachi" src="assets/fachi.svg" alt=""></div><div class="edge"></div>
+    <div class="dlg-body success"><h3 id="dlgTitle">ส่งออเดอร์ #${order.id} แล้ว</h3>
+    <p>ขอบคุณ ${esc(order.name)} · ยอดรวม ${money(order.total)}<br>ร้านรับเข้าครัวแล้ว เราจะแจ้งเตือนเมื่ออาหารเสร็จ</p>
+    <button class="cta wide" data-act="track">ติดตามออเดอร์</button></div>`);
+  strewFlowers();
+}
+
+/* ---------- ordering ---------- */
+async function submitOrder() {
+  const input = $('customerName'), name = input.value.trim();
+  if (!name) {
+    input.classList.remove('bad'); void input.offsetWidth; input.classList.add('bad');
+    input.focus(); toast('กรุณากรอกชื่อผู้สั่งอาหาร'); return;
+  }
+  const items = cartItems().map(({food, qty}) => ({menuId: food.id, qty}));
+  const button = $('submitBtn');
+  if (!items.length || button.disabled) return;
+  const restore = () => { button.disabled = false; button.textContent = 'สั่งอาหาร'; };
+  button.disabled = true; button.textContent = 'กำลังส่งออเดอร์…';
+  try {
+    const response = await fetch('/api/v1/orders', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name, items})});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'ส่งออเดอร์ไม่สำเร็จ');
+    restore();
+    store.set('lamoon_customer_name', name);
+    store.set('lamoon_customer_orders', [result.id, ...trackedIds().filter(id => id !== result.id)].slice(0, 10));
+    cart = {}; store.set('lamoon_cart', cart);
+    closeCart(); renderMenu(); renderCart(); renderHeroControl();
+    openSuccess(result);
+    renderTracking();
+  } catch (error) {
+    toast(error.message === 'Failed to fetch' ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่' : error.message, true);
+    restore();
+  }
+}
+
+/* ---------- order tracking ---------- */
+const lastStatus = {};
+let trackSignature = '';
+function trackedIds() { return store.get('lamoon_customer_orders', []).filter(Number.isInteger).slice(0, 10); }
+function trackHtml(o) {
+  if (o.missing) return `<div class="track" data-id="${o.id}"><div class="edge"></div><div class="track-in"><div class="track-top"><strong>ออเดอร์ #${o.id}</strong></div><div class="track-items">ไม่พบออเดอร์ อาจถูกลบแล้ว</div><div class="track-foot"><span></span><button class="link-btn gray" data-act="hide">ซ่อน</button></div></div></div>`;
+  const ready = o.status === 'ready';
+  const time = new Date(o.createdAt).toLocaleTimeString('th-TH', {hour: '2-digit', minute: '2-digit'});
+  return `<div class="track ${ready ? 'ready' : ''}" data-id="${o.id}"><div class="edge"></div><div class="track-in">
+    <div class="track-top"><strong>ออเดอร์ #${o.id}<small>${time} น.</small></strong><span class="badge-status">${ready ? 'อาหารเสร็จแล้ว' : 'กำลังทำ'}</span></div>
+    <div class="steps"><div class="step on"><i></i>รับออเดอร์</div><div class="step on ${ready ? '' : 'now'}"><i></i>กำลังทำ</div><div class="step ${ready ? 'on' : ''}"><i></i>พร้อมรับ</div></div>
+    <div class="track-items">${o.items.map(i => `${esc(i.name)} × ${i.qty}`).join(', ')}</div>
+    <div class="track-foot"><b>รวม ${money(o.total)}</b><span><button class="link-btn" data-act="reorder">สั่งอีกครั้ง</button>${ready ? '<button class="link-btn gray" data-act="hide">ซ่อน</button>' : ''}</span></div>
+  </div></div>`;
+}
+let trackedOrders = [];
+async function renderTracking() {
+  const ids = trackedIds();
+  $('trackingSection').classList.toggle('hidden', !ids.length);
+  $('trackBtn').classList.toggle('hidden', !ids.length);
+  if (!ids.length) { trackSignature = ''; return; }
+  let offline = false;
+  const results = await Promise.all(ids.map(async id => {
+    try {
+      const response = await fetch('/api/v1/orders/' + id);
+      if (response.status === 404) return {id, missing: true};
+      if (!response.ok) throw new Error();
+      return await response.json();
+    } catch { offline = true; return null; }
+  }));
+  if (offline) return;                       // keep the last known state while the server is unreachable
+  const justReady = results.filter(o => !o.missing && o.status === 'ready' && lastStatus[o.id] && lastStatus[o.id] !== 'ready');
+  results.forEach(o => { if (!o.missing) lastStatus[o.id] = o.status; });
+  trackedOrders = results;
+  const active = results.filter(o => !o.missing && o.status !== 'ready').length;
+  $('trackDot').textContent = active; $('trackDot').classList.toggle('hidden', !active);
+  const signature = JSON.stringify(results);
+  if (signature !== trackSignature) {
+    trackSignature = signature;
+    $('trackingOrders').innerHTML = results.map(trackHtml).join('');
+  }
+  if (justReady.length) {
+    ding();
+    toast(`ออเดอร์ #${justReady.map(o => o.id).join(', #')} เสร็จแล้ว มารับได้เลย`);
+    justReady.forEach(o => { const el = document.querySelector(`.track[data-id="${o.id}"]`); if (el) el.classList.add('flash'); });
+    document.title = '🎉 อาหารเสร็จแล้ว | ครัวละมุน';
+  }
+}
+function reorder(id) {
+  const order = trackedOrders.find(o => o.id === id);
+  if (!order || order.missing) return;
+  let added = 0;
+  order.items.forEach(item => {
+    const food = menu.find(x => x.name === item.name);
+    if (food) { cart[food.id] = Math.min(MAX_QTY, (cart[food.id] || 0) + item.qty); added++; }
+  });
+  if (!added) return toast('เมนูในออเดอร์นี้ไม่มีจำหน่ายแล้ว');
+  store.set('lamoon_cart', cart);
+  renderMenu(); renderCart(); renderHeroControl(); openCart();
+  toast(added < order.items.length ? 'เพิ่มลงตะกร้าแล้ว (บางเมนูไม่มีจำหน่ายแล้ว)' : 'เพิ่มรายการเดิมลงตะกร้าแล้ว');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', event => {
+  const el = event.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act, id = Number(el.dataset.id);
+  if (act === 'inc') setQty(id, (cart[id] || 0) + 1, plateNear(el));
+  else if (act === 'dec') setQty(id, (cart[id] || 0) - 1);
+  else if (act === 'open') openItem(id);
+  else if (act === 'close') closeDialog();
+  else if (act === 'dq') {
+    dialogQty = Math.max(1, Math.min(MAX_QTY, dialogQty + Number(el.dataset.d)));
+    $('dlgQty').textContent = dialogQty; bump($('dlgQty')); countTo($('dlgTotal'), dialogItem.price * dialogQty);
+  }
+  else if (act === 'dadd') {
+    const item = dialogItem, plate = $('dlgArt').querySelector('.plate');
+    setQty(item.id, (cart[item.id] || 0) + dialogQty, plate);
+    closeDialog(); toast(`เพิ่ม ${item.name} × ${dialogQty} แล้ว`);
+  }
+  else if (act === 'track') { closeDialog(); $('trackingSection').scrollIntoView({block: 'start'}); }
+  else if (act === 'clear-search') { query = ''; $('search').value = ''; renderMenu(); }
+  else if (act === 'reorder') reorder(Number(el.closest('.track').dataset.id));
+  else if (act === 'hide') {
+    const hideId = Number(el.closest('.track').dataset.id);
+    store.set('lamoon_customer_orders', trackedIds().filter(x => x !== hideId));
+    renderTracking();
+  }
+});
+$('menu').addEventListener('keydown', event => {
+  if (event.key === 'Enter' && event.target.classList.contains('food')) openItem(Number(event.target.dataset.id));
+});
+$('tabs').addEventListener('click', event => {
+  const tab = event.target.closest('.tab');
+  if (!tab) return;
+  if (query) { query = ''; $('search').value = ''; renderMenu(); }
+  const section = $('cat-' + tab.dataset.cat);
+  if (section) section.scrollIntoView({block: 'start'});
+});
+$('search').addEventListener('input', event => { query = event.target.value; renderMenu(); });
+$('clearSearch').addEventListener('click', () => { query = ''; $('search').value = ''; renderMenu(); $('search').focus(); });
+$('cartBtn').addEventListener('click', openCart);
+$('cartBar').addEventListener('click', openCart);
+$('closeCart').addEventListener('click', closeCart);
+$('trackBtn').addEventListener('click', () => $('trackingSection').scrollIntoView({block: 'start'}));
+$('backdrop').addEventListener('click', () => { closeDialog(); closeCart(); });
+$('submitBtn').addEventListener('click', submitOrder);
+$('customerName').addEventListener('input', event => event.target.classList.remove('bad'));
+$('customerName').addEventListener('keydown', event => { if (event.key === 'Enter') submitOrder(); });
+let clearTimer;
+$('clearCart').addEventListener('click', event => {
+  const button = event.currentTarget;
+  if (!button.classList.contains('armed')) {
+    button.classList.add('armed'); button.textContent = 'กดอีกครั้งเพื่อล้าง';
+    clearTimer = setTimeout(() => { button.classList.remove('armed'); button.textContent = 'ล้างตะกร้า'; }, 3000);
+    return;
+  }
+  clearTimeout(clearTimer); button.classList.remove('armed'); button.textContent = 'ล้างตะกร้า';
+  cart = {}; store.set('lamoon_cart', cart); renderMenu(); renderCart(); renderHeroControl(); toast('ล้างตะกร้าแล้ว');
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeDialog(); closeCart(); }
+  else if (event.key === '/' && !/^(INPUT|TEXTAREA)$/.test(event.target.tagName)) { event.preventDefault(); $('search').focus(); }
+});
+addEventListener('scroll', () => { spy(); queueShine(); }, {passive: true});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { document.title = 'ครัวละมุน | สั่งอาหาร'; renderTracking(); } });
+
+/* ---------- start ---------- */
+$('customerName').value = store.get('lamoon_customer_name', '') || '';
+renderCart();
+const opened = location.protocol !== 'file:';               // double-clicking the file gives a page without a server behind it
+if (opened) { renderTracking(); setInterval(renderTracking, 8000); }
+(opened ? fetch('/api/v1/menu') : Promise.reject())
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(items => {
+    menu = items;
+    Object.keys(cart).forEach(id => {            // drop saved items that are no longer on the menu
+      const ok = menu.some(x => x.id === +id) && Number.isInteger(cart[id]) && cart[id] > 0;
+      if (!ok) delete cart[id]; else cart[id] = Math.min(MAX_QTY, cart[id]);
+    });
+    renderTabs(); renderMenu(); renderCart(); buildTable();
+    document.fonts?.ready.then(spy);             // the tabs are measured, so measure again with the real font
+  })
+  .catch(() => {
+    $('menu').innerHTML = opened
+      ? '<div class="none container"><strong>โหลดเมนูไม่สำเร็จ</strong>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้<br><button class="link-btn" onclick="location.reload()">ลองอีกครั้ง</button></div>'
+      : '<div class="none container"><strong>เปิดร้านก่อนนะครับ</strong>รันคำสั่ง <b>python server.py</b> ในโฟลเดอร์ Merchant แล้วเข้า <a class="link-btn" href="http://localhost:8000">http://localhost:8000</a></div>';
+  });
+</script>
+</body>
+</html>

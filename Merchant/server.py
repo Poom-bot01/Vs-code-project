@@ -70,7 +70,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/v1/health":
             return self.send_json(200, {"status": "ok", "apiVersion": 1})
         if path == "/":
-            self.path = "/order_food.html"
+            self.path = "/index.html"
         elif path == "/admin":
             self.path = "/admin.html"
         return super().do_GET()
@@ -117,14 +117,19 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(404, {"error": str(error)})
 
 
+class Server(ThreadingHTTPServer):
+    # A page asks for many small pictures at once; the default queue of 5 refuses some of them.
+    request_queue_size = 128
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
     RESET_SCHEDULER.start()
-    print(f"Website: http://localhost:{port}/order_food.html")
-    print(f"Admin:   http://localhost:{port}/admin.html")
+    print(f"Website: http://localhost:{port}/")
+    print(f"Admin:   http://localhost:{port}/admin")
     print(f"API:     http://localhost:{port}/api/v1")
     try:
-        ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+        Server(("0.0.0.0", port), Handler).serve_forever()
     except KeyboardInterrupt:
         print("\nStopping server.")
     finally:
